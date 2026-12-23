@@ -4,18 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>家庭資產保全與重大風險防護建議書｜互動試算版</title>
+  <title>家庭資產保全與重大風險防護建議書｜守富・創富・傳富</title>
   <style>
     :root {
       --primary: #1B4332;
       --primary-dark: #0F2F24;
+      --primary-deep: #091E17;
       --accent: #C5A059;
+      --accent-light: #DFC385;
       --bg: #F8F6F0;
       --card: #FFFFFF;
       --text: #1F2933;
       --muted: #5A6772;
       --border: #E5E0D5;
       --danger: #9B2C2C;
+      --slate-bg: #222C31;
+      --slate-card: #2B363C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -23,13 +27,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
+
     /* Password Overlay */
     #lockScreen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(145deg, var(--primary-deep), var(--primary));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -38,30 +44,42 @@
     }
     .lock-card {
       background: #fff;
-      max-width: 380px;
+      max-width: 390px;
       width: 100%;
-      padding: 36px 28px;
-      border-radius: 18px;
+      padding: 40px 30px;
+      border-radius: 20px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.4);
     }
-    .lock-card h2 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.4rem; }
-    .lock-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .lock-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: #F4EFE3;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .lock-card h2 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.45rem; }
+    .lock-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
     .lock-input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       text-align: center;
-      letter-spacing: 0.25em;
-      margin-bottom: 12px;
+      letter-spacing: 0.28em;
+      margin-bottom: 14px;
       outline: none;
+      transition: border-color 0.2s;
     }
     .lock-input:focus { border-color: var(--primary); }
     .lock-btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       background: var(--primary);
       color: #fff;
       border: none;
@@ -69,6 +87,7 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s;
     }
     .lock-btn:hover { background: var(--primary-dark); }
     #lockError { color: var(--danger); font-size: 0.85rem; margin-top: 10px; min-height: 1.2em; }
@@ -78,105 +97,274 @@
     header {
       position: sticky;
       top: 0;
-      background: rgba(15, 47, 36, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(9, 30, 23, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
-      padding: 12px 20px;
+      padding: 13px 20px;
       z-index: 100;
+      border-bottom: 1px solid rgba(197,160,89,0.25);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; color: var(--accent); }
-    nav { display: flex; gap: 14px; flex-wrap: wrap; }
-    nav a { color: #E6ECE8; text-decoration: none; font-size: 0.88rem; }
-    nav a:hover { color: var(--accent); }
+    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: 0.05em; color: var(--accent-light); }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: #DCE4DF; text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+    nav a:hover { color: var(--accent-light); }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 76px 0; border-bottom: 1px solid var(--border); position: relative; }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background: linear-gradient(140deg, var(--primary-deep) 0%, var(--primary) 100%);
       color: #fff;
-      padding: 88px 0 72px;
+      padding: 96px 0 84px;
       text-align: center;
       border-bottom: none;
     }
     .hero .tag {
       display: inline-block;
-      border: 1px solid rgba(197,160,89,0.6);
-      color: var(--accent);
-      padding: 4px 14px;
+      border: 1px solid rgba(197,160,89,0.65);
+      color: var(--accent-light);
+      padding: 5px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 20px;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 22px;
     }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.3; margin-bottom: 16px; }
-    .hero p { max-width: 680px; margin: 0 auto 28px; color: #DCE4DF; font-size: 1.05rem; }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.32;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--accent-light); }
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: #DCE4DF;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .hero-pillars {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(197,160,89,0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: #F2F5F3;
+    }
     .hero-btn {
       display: inline-block;
       background: var(--accent);
-      color: var(--primary-dark);
-      padding: 13px 28px;
+      color: var(--primary-deep);
+      padding: 14px 32px;
       border-radius: 999px;
       font-weight: 700;
       text-decoration: none;
+      font-size: 0.98rem;
+      transition: transform 0.2s, background 0.2s;
     }
+    .hero-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
 
-    .sec-title { font-size: 1.65rem; color: var(--primary-dark); margin-bottom: 10px; }
-    .sec-sub { color: var(--muted); margin-bottom: 32px; font-size: 0.98rem; }
+    /* Section Header */
+    .sec-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: rgba(197,160,89,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: clamp(1.55rem, 3vw, 2.05rem); color: var(--primary-dark); margin-bottom: 8px; font-weight: 800; line-height: 1.35; }
+    .sec-sub { color: var(--muted); margin-bottom: 34px; font-size: 1rem; max-width: 720px; }
+
+    /* Cards & Grids */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(15,47,36,0.04);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(15,47,36,0.04);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+    /* Milestone cards for Compounding */
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .milestone-card {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .milestone-card.highlight {
+      background: var(--primary-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .milestone-card .yr { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .milestone-card.highlight .yr { color: var(--accent-light); }
+    .milestone-card .amt { font-size: 1.38rem; font-weight: 800; color: var(--primary-dark); }
+    .milestone-card.highlight .amt { color: var(--accent-light); font-size: 1.52rem; }
 
     /* Bar visual */
     .bar-wrap { margin-top: 18px; }
-    .bar-row { margin-bottom: 16px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 6px; }
-    .bar-track { background: #ECE8DE; height: 22px; border-radius: 999px; overflow: hidden; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .bar-track { background: #ECE8DE; height: 20px; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
-    .quote-box {
-      background: var(--primary-dark);
+    /* Story Turning Point */
+    .turning-point {
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary));
       color: #fff;
-      padding: 36px 28px;
-      border-radius: 18px;
+      padding: 40px 30px;
+      border-radius: 20px;
       text-align: center;
-      margin-top: 28px;
+      margin-top: 32px;
+      border: 1px solid rgba(197,160,89,0.45);
     }
-    .quote-box h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); color: var(--accent); margin-bottom: 10px; }
-    .quote-box p { color: #D8E2DC; font-size: 0.96rem; }
+    .turning-point .tp-lead {
+      color: #DCE4DF;
+      font-size: 0.98rem;
+      max-width: 700px;
+      margin: 0 auto 18px;
+      line-height: 1.75;
+    }
+    .turning-point .tp-question {
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      color: var(--accent-light);
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    /* Section 2: Calm Dark Slate Theme */
+    .section-slate {
+      background: var(--slate-bg);
+      color: #E8ECEE;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .section-slate .sec-badge {
+      color: var(--accent-light);
+      background: rgba(197,160,89,0.18);
+    }
+    .section-slate .sec-title { color: #FFFFFF; }
+    .section-slate .sec-sub { color: #B8C4CA; }
+    .slate-card {
+      background: var(--slate-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .slate-card h3 { color: var(--accent-light); margin-bottom: 10px; font-size: 1.15rem; }
+    .slate-card p { color: #D4DDE1; font-size: 0.95rem; }
+    .impact-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      background: rgba(197,160,89,0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .slate-summary {
+      margin-top: 28px;
+      padding: 24px 28px;
+      border-left: 4px solid var(--accent);
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 14px 14px 0;
+      font-size: 1.05rem;
+      color: #F2F5F6;
+      font-weight: 600;
+    }
+
+    /* Section 3: Lump Sum Usage List */
+    .usage-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .usage-list li {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .usage-dot { color: var(--accent); font-weight: 900; }
+
+    /* Bridge Transition Box */
+    .bridge-box {
+      background: #EFEBE0;
+      border-left: 5px solid var(--primary);
+      padding: 22px 26px;
+      border-radius: 0 14px 14px 0;
+      margin-bottom: 28px;
+      font-size: 1.04rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      line-height: 1.7;
+    }
 
     /* Calculator */
     .summary-banner {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 24px;
+      padding: 26px;
+      margin-bottom: 26px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
+      gap: 18px;
       text-align: center;
+      border: 1px solid rgba(197,160,89,0.35);
     }
-    .sum-item .lbl { font-size: 0.82rem; color: #C9D6CE; margin-bottom: 4px; }
-    .sum-item .val { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+    .sum-item .lbl { font-size: 0.83rem; color: #C9D6CE; margin-bottom: 4px; }
+    .sum-item .val { font-size: 1.65rem; font-weight: 800; color: var(--accent-light); }
     .sum-item .sub { font-size: 0.78rem; color: #B2C4BA; }
 
     .member-card h3 {
       color: var(--primary-dark);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 4px;
+      gap: 8px;
     }
     .badge {
       font-size: 0.74rem;
@@ -185,6 +373,7 @@
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .control-group { margin-top: 14px; }
     .control-group label {
@@ -202,30 +391,91 @@
       border: 1px solid var(--border);
       background: #FAF9F6;
       font-size: 0.9rem;
+      color: var(--text);
     }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
-    .range-ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; height: 22px; }
+    .range-ticks { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .result-box {
       margin-top: 16px;
-      padding: 14px;
+      padding: 15px;
       background: #F4F1E8;
       border-radius: 12px;
       border-left: 4px solid var(--accent);
     }
-    .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
-    .res-line.main { font-size: 1.08rem; font-weight: 800; color: var(--primary-dark); margin-top: 6px; padding-top: 6px; border-top: 1px solid #DDD6C7; }
-    .note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
-    footer { padding: 36px 20px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; gap: 8px; }
+    .res-line.main { font-size: 1.08rem; font-weight: 800; color: var(--primary-dark); margin-top: 7px; padding-top: 7px; border-top: 1px solid #DDD6C7; }
+    .note { font-size: 0.79rem; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+    .section-slate .note { color: #9FB0B8; }
+
+    /* Final Summary: 守富 / 創富 / 傳富 */
+    .final-section {
+      background: linear-gradient(155deg, var(--primary-deep) 0%, var(--primary-dark) 60%, #153629 100%);
+      color: #fff;
+      border-bottom: none;
+    }
+    .final-section .sec-title { color: #fff; text-align: center; }
+    .final-section .sec-sub { color: #C6D3CC; text-align: center; margin: 0 auto 38px; }
+    .pillar-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(197,160,89,0.35);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    .pillar-card .p-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-light);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pillar-card h3 { font-size: 1.35rem; color: #fff; margin-bottom: 10px; }
+    .pillar-card p { font-size: 0.94rem; color: #DCE4DF; line-height: 1.7; }
+    .closing-statement {
+      margin-top: 40px;
+      text-align: center;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-top: 32px;
+      border-top: 1px solid rgba(197,160,89,0.3);
+    }
+    .closing-statement .big-line {
+      font-size: clamp(1.22rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+    .closing-statement p { color: #DCE4DF; font-size: 0.98rem; line-height: 1.8; }
+
+    footer {
+      background: #071712;
+      color: #8CA096;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 54px 0; }
+      .hero { padding: 68px 0 58px; }
+      .card, .slate-card, .pillar-card { padding: 20px 18px; }
+      .turning-point { padding: 28px 18px; }
+      nav { gap: 12px; }
+      nav a { font-size: 0.82rem; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- 密碼鎖畫面 -->
+  <!-- 密碼鎖畫面（預設密碼：2026） -->
   <div id="lockScreen">
     <div class="lock-card">
-      <h2>專屬提案簡報</h2>
-      <p>請輸入通行密碼以檢視完整風險說明與保額試算</p>
+      <div class="lock-tag">家庭財務風險規劃提案</div>
+      <h2>專屬提案建議書</h2>
+      <p>請輸入通行密碼以檢視完整風險規劃與家庭保額試算</p>
       <input id="pwdInput" class="lock-input" type="password" inputmode="numeric" placeholder="輸入密碼" onkeydown="if(event.key==='Enter') unlock()" />
       <button class="lock-btn" onclick="unlock()">解鎖進入</button>
       <div id="lockError"></div>
@@ -235,107 +485,201 @@
   <!-- 主網站內容 -->
   <div id="app">
     <header>
-      <div class="brand">家庭資產保全與風險防護建議書</div>
-      <nav>
-        <a href="#compounding">複利與風險</a>
-        <a href="#case">真實案例</a>
-        <a href="#cashflow">一次金活用</a>
-        <a href="#calculator">家庭保額試算</a>
-      </nav>
+      <div class="header-inner">
+        <div class="brand">守富・創富・傳富｜家庭資產保全建議書</div>
+        <nav>
+          <a href="#compounding">1. 複利價值</a>
+          <a href="#case">2. 財務衝擊</a>
+          <a href="#cashflow">3. 一次金彈性</a>
+          <a href="#calculator">4. 保額試算</a>
+          <a href="#summary">理念總結</a>
+        </nav>
+      </div>
     </header>
 
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <span class="tag">專屬家庭規劃｜長輩（CLQ）＆ 太太（SDKA）</span>
-        <h1>投資讓資產成長，<br>保險幫你降低風險對資產的侵蝕</h1>
-        <p>把複雜留給專業，把簡單留給生活。遇到重大風險時，不用在「選擇好治療」與「維持家庭現金流」之間糾結。</p>
-        <a href="#calculator" class="hero-btn">直接進入家庭保額試算 ↓</a>
+        <span class="tag">完整的家庭財務風險規劃｜守富・創富・傳富</span>
+        <h1>投資讓資產有機會成長，<br><span>保險保護你的人生選擇權</span></h1>
+        <p class="hero-sub">
+          我們真正想保護的，不只是一筆錢，而是多年努力累積的成果，以及面對未來風險時，整個家庭依然保有從容的選擇權。
+        </p>
+        <div class="hero-pillars">
+          <div class="hero-pill">① 財富累積需要時間與複利</div>
+          <div class="hero-pill">② 重大疾病影響的不只是醫療費</div>
+          <div class="hero-pill">③ 適當風險配置讓計畫有機會繼續</div>
+        </div>
+        <a href="#compounding" class="hero-btn">開始閱讀規劃故事 ↓</a>
       </div>
     </section>
 
+    <!-- 第一區：財富累積與複利的價值 -->
     <section id="compounding">
       <div class="container">
-        <h2 class="sec-title">1. 複利與資產累積的力量</h2>
-        <p class="sec-sub">以 100 萬元本金為例，假設年化報酬率 10%、收益持續再投入，連續複利 20 年。</p>
+        <span class="sec-badge">STEP 01｜創富的起點</span>
+        <h2 class="sec-title">20 年的努力，能讓 100 萬元變成多少？</h2>
+        <p class="sec-sub">讓時間成為財富累積的力量。</p>
+
         <div class="card">
-          <div class="bar-wrap">
-            <div class="bar-row">
-              <div class="bar-label"><span>今日投入本金</span><span>100 萬元</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 15%; background: #7D9B8B;"></div></div>
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <div class="control-group" style="margin-top:0;">
+                <label><span>投入本金</span><span id="cpPrincipalVal">100 萬元</span></label>
+                <input id="cpPrincipal" type="range" min="50" max="500" step="50" value="100" />
+                <div class="range-ticks"><span>50萬</span><span>300萬</span><span>500萬</span></div>
+              </div>
+              <div class="control-group">
+                <label><span>假設年化報酬率</span><span id="cpRateVal">10.0%</span></label>
+                <input id="cpRate" type="range" min="4" max="12" step="0.5" value="10" />
+                <div class="range-ticks"><span>4%</span><span>8%</span><span>12%</span></div>
+              </div>
             </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>中途未提領、20 年後潛在累積</span><span style="color: var(--primary-dark);">約 673 萬元</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--primary);"></div></div>
+            <div>
+              <div class="bar-wrap" style="margin-top:0;">
+                <div class="bar-row">
+                  <div class="bar-label"><span>今日投入本金</span><span id="cpBarBaseLbl">100 萬元</span></div>
+                  <div class="bar-track"><div id="cpBarBase" class="bar-fill" style="width: 15%; background: #8AA196;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>第 20 年複利試算</span><span id="cpBarEndLbl" style="color: var(--primary-dark);">約 673 萬元</span></div>
+                  <div class="bar-track"><div id="cpBarEnd" class="bar-fill" style="width: 100%; background: var(--accent);"></div></div>
+                </div>
+              </div>
             </div>
           </div>
-          <p class="note">※ 此為固定年化報酬率 10% 之數學試算，非保證投資收益，亦非保險契約承諾給付金額。複利發揮效果的前提是「資金不被中途提領」且「收益持續再投入」。</p>
+
+          <div class="milestone-grid">
+            <div class="milestone-card">
+              <div class="yr">第 5 年</div>
+              <div class="amt" id="cpY5">約 161 萬</div>
+            </div>
+            <div class="milestone-card">
+              <div class="yr">第 10 年</div>
+              <div class="amt" id="cpY10">約 259 萬</div>
+            </div>
+            <div class="milestone-card">
+              <div class="yr">第 15 年</div>
+              <div class="amt" id="cpY15">約 418 萬</div>
+            </div>
+            <div class="milestone-card highlight">
+              <div class="yr">第 20 年</div>
+              <div class="amt" id="cpY20">約 673 萬</div>
+            </div>
+          </div>
+
+          <p class="note">※ 補充揭露：10% 僅為假設年化報酬率，不代表實際投資績效或未來保證報酬。以上試算未考慮稅費、通膨及其他投資成本。</p>
         </div>
 
-        <div class="quote-box">
-          <h3>「我們不只是要保護 100 萬元本金，<br>更要保護未來 20 年有機會累積出的 673 萬元。」</h3>
-          <p>投資讓資產有機會成長；保險依契約轉嫁重大風險；緊急預備金提供短期調度。三者搭配，防護網才完整。</p>
+        <div class="turning-point">
+          <p class="tp-lead">
+            複利的力量，來自時間與持續累積。但我們是否想過，如果在人生累積財富的過程中，突然遇到重大疾病，原本的投資計畫還能繼續嗎？
+          </p>
+          <div class="tp-question">
+            如果人生在第 10 年發生重大疾病，<br>你原本的投資計畫還能繼續嗎？
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="case">
+    <!-- 第二區：真實照護案例與家庭財務衝擊 -->
+    <section id="case" class="section-slate">
       <div class="container">
-        <h2 class="sec-title">2. 真實照護案例與三大財務衝擊</h2>
-        <p class="sec-sub">重大疾病帶來的壓力，往往不只有醫療費，還包含照護人力與收入中斷。</p>
-        <div class="grid-2" style="margin-bottom: 24px;">
-          <div class="card">
-            <h3 style="color: var(--primary-dark); margin-bottom: 10px;">50 多歲女性確診癌症第四期實務案例</h3>
-            <p style="font-size: 0.94rem; color: var(--muted);">
-              當事人不希望年邁的母親照顧自己，也不打算讓母親知道病情，因此必須緊急安排外部照護人力。
-              臨時照護費用已接近 4 萬元，包含陪同就醫、料理三餐與日常生活協助；後來決定回高雄休養，照護人力隨行還需要與仲介重新協調，費用也可能增加。
-            </p>
-            <p class="note">※ 上述金額依實務個案狀況記錄，不自行推定計費期間。</p>
+        <span class="sec-badge">STEP 02｜風險的現實</span>
+        <h2 class="sec-title">重大疾病，影響的不只是醫療費。</h2>
+        <p class="sec-sub">一場疾病，可能同時改變整個家庭的財務安排。</p>
+
+        <div class="slate-card" style="margin-bottom: 24px;">
+          <h3>真實照護情境參考｜50 多歲女性確診癌症第四期個案</h3>
+          <p>
+            當事人不希望年邁的母親照顧自己，也不打算讓母親知道病情，因此必須緊急安排外部照護人力。
+            在治療期間，臨時照護費用已接近 4 萬元，內容包含陪同就醫、料理三餐與日常生活協助；後來決定回高雄休養，照護人力隨行還需要與仲介重新協調，費用也可能增加。
+          </p>
+          <p class="note">※ 上述為特定個案的實際生活安排紀錄，不同家庭與病況之需求差異很大，不代表所有患者都會面臨相同情況或費用。</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="slate-card">
+            <span class="impact-num">衝擊 01</span>
+            <h3>醫療支出增加</h3>
+            <p>可能面臨自費藥物、治療、檢查及其他醫療相關費用，形成額外支出。</p>
           </div>
-          <div class="card">
-            <h3 style="color: var(--primary-dark); margin-bottom: 10px;">為什麼首選「一次金」？</h3>
-            <p style="font-size: 0.94rem; color: var(--muted);">
-              從實務判決來看，條件越複雜的保單越容易產生「醫療必要性」或單據認定爭議。一次金依診斷與相關文件確認給付，用途不受限，減少治療期間的反覆舉證負擔。
-            </p>
+          <div class="slate-card">
+            <span class="impact-num">衝擊 02</span>
+            <h3>照護與生活支出增加</h3>
+            <p>治療期間可能需要家人陪伴、看護、交通及日常生活支出。</p>
+          </div>
+          <div class="slate-card">
+            <span class="impact-num">衝擊 03</span>
+            <h3>收入減少與投資中斷</h3>
+            <p>患者可能暫時無法工作，家屬也可能需要調整工作時間甚至暫停工作，原本的儲蓄及投資計畫因此受到影響。</p>
           </div>
         </div>
-        <div class="grid-3">
-          <div class="card"><strong>① 醫療支出增加</strong><p class="note">自費醫療、新式用藥與治療費用，可能需要動用原有資產。</p></div>
-          <div class="card"><strong>② 照護費用增加</strong><p class="note">陪診、看護與生活協助，都可能形成持續性現金流出。</p></div>
-          <div class="card"><strong>③ 收入與投資中斷</strong><p class="note">工作停擺或收入減少，原本持續投入的資金也被迫停止。</p></div>
+
+        <div class="slate-summary">
+          「我們需要面對的，不只是治療疾病所需要的錢，更是疾病發生後，整個家庭能否維持正常運作。」
         </div>
       </div>
     </section>
 
+    <!-- 第三區：重大傷病一次金與資金運用 -->
     <section id="cashflow">
       <div class="container">
-        <h2 class="sec-title">3. 一次金活用：現金流模擬器</h2>
-        <p class="sec-sub">若一次金給付金額足夠，除了支應醫療，剩餘資金也能彈性規劃潛在現金流（模擬替代長照月給付）。</p>
-        <div class="card grid-2" style="align-items: center;">
-          <div>
-            <div class="control-group" style="margin-top:0;">
-              <label><span>假設一次金理賠金額</span><span id="cfLumpVal">500 萬元</span></label>
-              <input id="cfLump" type="range" min="100" max="600" step="50" value="500" />
-              <div class="range-ticks"><span>100萬</span><span>600萬</span></div>
+        <span class="sec-badge">STEP 03｜一次金的價值</span>
+        <h2 class="sec-title">當風險發生，一筆資金可以帶來多少選擇？</h2>
+        <p class="sec-sub">一次金的價值，不只是理賠，而是讓家庭擁有更多資金運用的彈性。</p>
+
+        <div class="card">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <div class="control-group" style="margin-top:0;">
+                <label><span>模擬一次金金額</span><span id="cfLumpVal" style="color:var(--primary-dark); font-size:1.05rem;">500 萬元</span></label>
+                <input id="cfLump" type="range" min="100" max="600" step="50" value="500" />
+                <div class="range-ticks"><span>100萬</span><span>350萬</span><span>600萬</span></div>
+              </div>
+              <div class="control-group">
+                <label><span>假設年化報酬率（純粹模擬）</span><span id="cfYieldVal" style="color:var(--primary-dark); font-size:1.05rem;">8.0%</span></label>
+                <input id="cfYield" type="range" min="3" max="10" step="0.5" value="8" />
+                <div class="range-ticks"><span>3%</span><span>6.5%</span><span>10%</span></div>
+              </div>
             </div>
-            <div class="control-group">
-              <label><span>假設年化配息率</span><span id="cfYieldVal">8.0%</span></label>
-              <input id="cfYield" type="range" min="3" max="10" step="0.5" value="8" />
-              <div class="range-ticks"><span>3%</span><span>10%</span></div>
+            <div class="result-box" style="margin-top:0;">
+              <div class="res-line"><span>年度假設收益</span><span id="cfAnnual" style="font-weight:700;">400,000 元</span></div>
+              <div class="res-line main"><span>每月平均換算</span><span id="cfMonthly" style="color:var(--primary-dark);">約 33,333 元 / 月</span></div>
+              <p class="note">
+                ※ 8% 為純粹的模擬假設，非保證報酬或保證配息。投資可能產生虧損，配息不等於投資報酬，亦可能涉及本金；重大傷病一次金並不能保證提供固定的長期照護收入。
+              </p>
             </div>
           </div>
-          <div class="result-box" style="margin-top:0;">
-            <div class="res-line"><span>預估年度現金流</span><span id="cfAnnual">400,000 元</span></div>
-            <div class="res-line main"><span>預估每月現金流</span><span id="cfMonthly">33,333 元 / 月</span></div>
-            <p class="note">※ 本區為假設年化配息率之數學試算，非保證配息率；投資工具具市場波動與本金虧損風險，配息來源可能為本金，非保險契約保證給付金額。</p>
+
+          <h3 style="margin-top: 28px; color: var(--primary-dark); font-size: 1.08rem;">500 萬元一次金，可以依家庭實際需求考慮：</h3>
+          <ul class="usage-list">
+            <li><span class="usage-dot">●</span><span>支應醫療與自費治療</span></li>
+            <li><span class="usage-dot">●</span><span>支付照護及生活費用</span></li>
+            <li><span class="usage-dot">●</span><span>補足收入中斷期間的家庭開銷</span></li>
+            <li><span class="usage-dot">●</span><span>保留部分資金作為緊急預備金</span></li>
+            <li><span class="usage-dot">●</span><span>依風險承受度及實際需求安排後續資金運用</span></li>
+          </ul>
+        </div>
+
+        <div class="turning-point">
+          <div class="tp-question" style="font-size: clamp(1.2rem, 2.5vw, 1.6rem); margin-bottom: 0;">
+            「真正重要的，不是這筆錢能創造多少收益，<br>而是在需要的時候，家庭有沒有足夠的資金選擇權。」
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 第四區：家庭保障需求與保額試算 -->
     <section id="calculator">
       <div class="container">
-        <h2 class="sec-title">4. 家庭保額與保費即時試算</h2>
-        <p class="sec-sub">可自由調整年齡、性別、年期、保額與折扣條件，即時檢視家庭年度與每月總預算（父母 CLQ：10～100 萬｜太太 SDKA：50～200 萬）。</p>
+        <span class="sec-badge">STEP 04｜守富的防線</span>
+        <h2 class="sec-title">為家庭建立一道財務防線。</h2>
+        <p class="sec-sub">依照家庭成員、年齡、保障需求及預算，思考適合的風險配置。</p>
+
+        <div class="bridge-box">
+          「我們真正需要思考的，不是買多少保險，而是當家庭遇到重大風險時，需要多少資金，才能讓原本的生活與財務計畫繼續運作？」
+        </div>
 
         <div class="summary-banner">
           <div class="sum-item">
@@ -446,7 +790,7 @@
               <div class="res-line"><span>表定年繳保費</span><span id="mBase">-</span></div>
               <div class="res-line"><span>首年實繳（轉帳 1%）</span><span id="mFirst">-</span></div>
               <div class="res-line main"><span>續期折扣後年繳</span><span id="mRenew">-</span></div>
-              <p class="note">※ 實際承保年齡與年期限制以富邦人壽最新核保規則為準。</p>
+              <p class="note">※ 實際承保年齡與年期限制以最新正式商品資料及核保規則為準。</p>
             </div>
           </div>
 
@@ -496,11 +840,49 @@
             </div>
           </div>
         </div>
+
+        <p class="note" style="text-align: center; margin-top: 20px;">
+          ※ 商品名稱、保障內容、費率與折扣規則請以最新正式商品資料為準；實際保障範圍與承保條件，仍以保單條款及保險公司核保結果為準。
+        </p>
+      </div>
+    </section>
+
+    <!-- 最終總結：守富、創富、傳富 -->
+    <section id="summary" class="final-section">
+      <div class="container">
+        <h2 class="sec-title">讓財富持續累積，讓人生保有選擇。</h2>
+        <p class="sec-sub">完整的家庭財務規劃，從守住成果開始，讓時間與制度陪伴家庭走得更遠。</p>
+
+        <div class="grid-3">
+          <div class="pillar-card">
+            <div class="p-label">PROTECT WEALTH</div>
+            <h3>守富｜保護已經累積的成果</h3>
+            <p>透過緊急預備金、醫療保障、重大傷病保障及照護規劃，降低突發風險對家庭資產的衝擊。</p>
+          </div>
+          <div class="pillar-card">
+            <div class="p-label">GROW WEALTH</div>
+            <h3>創富｜讓資產持續成長</h3>
+            <p>透過長期投資、紀律儲蓄及適當的資產配置，讓時間成為財富累積的助力。</p>
+          </div>
+          <div class="pillar-card">
+            <div class="p-label">PASS WEALTH</div>
+            <h3>傳富｜讓成果延續到下一代</h3>
+            <p>透過家庭財務安排、受益人規劃及適當的傳承準備，讓多年累積的成果有機會延續。</p>
+          </div>
+        </div>
+
+        <div class="closing-statement">
+          <div class="big-line">我們規劃的，不只是保險，而是家庭面對未來風險時的選擇權。</div>
+          <p>投資讓財富有機會成長，保障讓家庭面對風險時多一份準備，傳承則讓努力累積的成果有機會延續。</p>
+        </div>
       </div>
     </section>
 
     <footer>
-      <p>本網站費率係依據富邦人壽 CLQ（1120101 起適用）與 SDKA/SDKB（1140602 起適用）費率表整理供試算參考，實際承保條件、費率與理賠範圍請以正式保單條款與建議書為準。</p>
+      <div class="container">
+        <p>本網站費率係依據富邦人壽 CLQ（1120101 起適用）與 SDKA/SDKB（1140602 起適用）費率表整理供試算參考，實際承保條件、費率與理賠範圍請以正式保單條款與核保結果為準。</p>
+        <p style="margin-top:6px;">網站內所有投資報酬率與收益試算皆為數學假設，非保證報酬或保證配息，投資具有市場風險。</p>
+      </div>
     </footer>
   </div>
 
@@ -517,7 +899,7 @@
       }
     }
 
-    // ===== 費率表資料（元 / 每萬元保額） =====
+    // ===== 費率表資料（元 / 每萬元保額，完全保留原始資料） =====
     const CLQ_RATES = {
       10: {
         M: {55:197,56:207,57:219,58:232,59:245,60:259,61:273,62:287,63:302,64:316,65:331,66:346,67:362,68:377,69:393,70:408,71:421,72:433,73:446,74:456,75:464,76:472,77:481,78:489,79:501,80:514},
@@ -545,6 +927,30 @@
 
     const fmt = (n) => Math.round(n).toLocaleString("zh-TW") + " 元";
 
+    // ===== 複利互動試算 =====
+    function calcCompound() {
+      const p = Number(document.getElementById("cpPrincipal").value);
+      const r = Number(document.getElementById("cpRate").value) / 100;
+      const y5 = p * Math.pow(1 + r, 5);
+      const y10 = p * Math.pow(1 + r, 10);
+      const y15 = p * Math.pow(1 + r, 15);
+      const y20 = p * Math.pow(1 + r, 20);
+
+      document.getElementById("cpPrincipalVal").textContent = p + " 萬元";
+      document.getElementById("cpRateVal").textContent = (r * 100).toFixed(1) + "%";
+      document.getElementById("cpY5").textContent = "約 " + Math.round(y5).toLocaleString("zh-TW") + " 萬";
+      document.getElementById("cpY10").textContent = "約 " + Math.round(y10).toLocaleString("zh-TW") + " 萬";
+      document.getElementById("cpY15").textContent = "約 " + Math.round(y15).toLocaleString("zh-TW") + " 萬";
+      document.getElementById("cpY20").textContent = "約 " + Math.round(y20).toLocaleString("zh-TW") + " 萬";
+
+      document.getElementById("cpBarBaseLbl").textContent = p + " 萬元";
+      document.getElementById("cpBarEndLbl").textContent = "約 " + Math.round(y20).toLocaleString("zh-TW") + " 萬元";
+      const basePct = Math.max(8, Math.min(100, (p / y20) * 100));
+      document.getElementById("cpBarBase").style.width = basePct.toFixed(1) + "%";
+      document.getElementById("cpBarEnd").style.width = "100%";
+    }
+
+    // ===== 年齡選單填充 =====
     function fillCLQAges(termSelectId, ageSelectId, defaultAge) {
       const term = document.getElementById(termSelectId).value;
       const sel = document.getElementById(ageSelectId);
@@ -564,6 +970,7 @@
       sel.value = ages.includes(prev) ? prev : (ages.includes(40) ? 40 : ages[0]);
     }
 
+    // ===== 一次金模擬 =====
     function calcCashflow() {
       const lump = Number(document.getElementById("cfLump").value);
       const yld = Number(document.getElementById("cfYield").value);
@@ -571,9 +978,10 @@
       document.getElementById("cfYieldVal").textContent = yld.toFixed(1) + "%";
       const annual = lump * 10000 * (yld / 100);
       document.getElementById("cfAnnual").textContent = fmt(annual);
-      document.getElementById("cfMonthly").textContent = Math.round(annual / 12).toLocaleString("zh-TW") + " 元 / 月";
+      document.getElementById("cfMonthly").textContent = "約 " + Math.round(annual / 12).toLocaleString("zh-TW") + " 元 / 月";
     }
 
+    // ===== 保費試算（完全保留原始公式） =====
     function calcCLQ(prefix) {
       const g = document.getElementById(prefix + "Gender").value;
       const t = document.getElementById(prefix + "Term").value;
@@ -615,6 +1023,7 @@
     }
 
     function updateAll() {
+      calcCompound();
       calcCashflow();
       const f = calcCLQ("f");
       const m = calcCLQ("m");
@@ -631,7 +1040,7 @@
       document.getElementById("sumRenewMax").textContent = fmt(totalRenew);
     }
 
-    // 初始化選單
+    // 初始化
     fillCLQAges("fTerm", "fAge", 69);
     fillCLQAges("mTerm", "mAge", 66);
     fillWAges(40);
@@ -641,7 +1050,7 @@
     document.getElementById("mTerm").addEventListener("change", () => { fillCLQAges("mTerm", "mAge", 66); updateAll(); });
     document.getElementById("wType").addEventListener("change", () => { fillWAges(40); updateAll(); });
 
-    ["cfLump","cfYield","fGender","fAge","fAmt","fDisc","mGender","mAge","mAmt","mDisc","wGender","wAge","wAmt","wDisc"].forEach(id => {
+    ["cpPrincipal","cpRate","cfLump","cfYield","fGender","fAge","fAmt","fDisc","mGender","mAge","mAmt","mDisc","wGender","wAge","wAmt","wDisc"].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener("input", updateAll);
       el.addEventListener("change", updateAll);
